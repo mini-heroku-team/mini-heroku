@@ -1,0 +1,42 @@
+
+name: Repository CI
+
+on:
+  pull_request:
+    branches:
+      - main
+
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  repository-check:
+    name: Repository Structure Check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check required project files
+        run: |
+          test -f README.md
+          test -f CONTRIBUTING.md
+          test -f .gitignore
+
+      - name: Check project directories
+        run: |
+          test -d platform/backend
+          test -d platform/frontend
+          test -d infrastructure
+          test -d demo-app
+          test -d docs
+          test -d loadtest
+          test -d scripts
+
+      - name: Repository check successful
+        run: echo "Repository structure is valid!"
