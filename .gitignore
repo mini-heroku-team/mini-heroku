@@ -3,6 +3,7 @@
 target/
 .m2/
 *.jar
+*.class
 !.mvn/wrapper/maven-wrapper.jar
 
 # IDEs
