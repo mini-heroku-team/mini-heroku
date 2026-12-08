@@ -3,7 +3,8 @@
 # Contributing to Mini-Heroku
 
 Thank you for contributing to Mini-Heroku!
-These rules follow section 13 of our project specification. A clean Git history is part of the grade.
+These rules follow section 13 of our project specification
+(with one deviation: we track work in GitHub Projects instead of OpenProject, see `docs/adr/`). A clean Git history is part of the grade.
 
 ## 1. Branching Strategy
 
@@ -12,14 +13,14 @@ a pull request, one approval from another member and a green CI run are required
 Nobody can push to `main` directly.
 
 Create a short-lived branch for every task and merge it within a few days.
-Include the OpenProject work package ID where there is one.
+Include the GitHub issue number of the task.
 
 | Prefix    | Use for                                   | Example                              |
 |-----------|-------------------------------------------|--------------------------------------|
-| `feat/`   | New functionality                         | `feat/op-12-app-registration-api`    |
-| `fix/`    | Bug fixes                                 | `fix/op-31-database-connection`      |
-| `infra/`  | Kubernetes, GKE, Helm, Docker, CI/CD      | `infra/op-15-gke-setup`              |
-| `docs/`   | Documentation only                        | `docs/op-8-architecture`             |
+| `feat/`   | New functionality                         | `feat/12-app-registration-api`    |
+| `fix/`    | Bug fixes                                 | `fix/31-database-connection`      |
+| `infra/`  | Kubernetes, GKE, Helm, Docker, CI/CD      | `infra/15-gke-setup`              |
+| `docs/`   | Documentation only                        | `docs/8-architecture`             |
 
 ## 2. Commit Convention
 
@@ -43,7 +44,7 @@ Note: `infra` is a branch prefix, not a commit type. Infrastructure commits use 
 
 ## 3. Development Workflow
 
-1. Pick or create a work package in OpenProject.
+1. Pick or create an issue on the GitHub Projects board and assign it to yourself.
 2. Pull the latest `main`.
 3. Create a branch (see section 1).
 4. Implement and test your changes locally.
@@ -59,7 +60,7 @@ Every pull request must:
 
 - Have a **Conventional Commit title**, e.g. `feat(api): validate webhook signatures`.
   We squash-merge, so the PR title becomes the commit message on `main`.
-- Reference its OpenProject work package (e.g. `OP#123` in the title or description).
+- Link its issue with `Closes #123` in the description, so the issue closes and moves to Done on merge.
 - Explain the changes and how they were tested.
 - Include relevant tests and documentation updates.
 - Stay small and focused on one task.
@@ -88,6 +89,7 @@ explain all code in the final presentation. See [AI_USAGE.md](AI_USAGE.md).
 
 ## 7. Communication
 
-Plan and track work in OpenProject (backlog, sprint board, time tracking).
+Plan and track work on the GitHub Projects board (backlog, sprints, estimates and time spent).
+Every task is a GitHub issue. Log your estimate and the time you actually spent in the issue's project fields.
 Use GitHub pull requests for technical discussions and code reviews.
 Record important technical decisions as short ADRs in `docs/adr/`.
