@@ -1,68 +1,93 @@
+<!-- AI-generated (Claude, 2026-12-08), reviewed and adapted by Prajwal Mishra -->
+
 # Contributing to Mini-Heroku
 
 Thank you for contributing to Mini-Heroku!
+These rules follow section 13 of our project specification. A clean Git history is part of the grade.
 
 ## 1. Branching Strategy
 
-The `main` branch contains the integrated project code.
+The `main` branch contains the integrated project code. It is protected:
+a pull request, one approval from another member and a green CI run are required.
+Nobody can push to `main` directly.
 
-Never push directly to `main`.
+Create a short-lived branch for every task and merge it within a few days.
+Include the OpenProject work package ID where there is one.
 
-Create a separate branch for every task.
-
-Examples:
-- feature/user-authentication
-- fix/database-connection
-- infra/gke-setup
-- ci/backend-pipeline
-- docs/architecture
+| Prefix    | Use for                                   | Example                              |
+|-----------|-------------------------------------------|--------------------------------------|
+| `feat/`   | New functionality                         | `feat/op-12-app-registration-api`    |
+| `fix/`    | Bug fixes                                 | `fix/op-31-database-connection`      |
+| `infra/`  | Kubernetes, GKE, Helm, Docker, CI/CD      | `infra/op-15-gke-setup`              |
+| `docs/`   | Documentation only                        | `docs/op-8-architecture`             |
 
 ## 2. Commit Convention
 
-Use the following format:
+We use [Conventional Commits](https://www.conventionalcommits.org/):
 
-<type>(<scope>): <description>
+```text
+<type>(<optional scope>): <description>
+```
+
+Allowed types: `feat`, `fix`, `docs`, `ci`, `build`, `test`, `refactor`, `perf`, `chore`.
 
 Examples:
-- feat(backend): add application registration API
-- fix(frontend): fix login validation
-- infra(kubernetes): add deployment manifests
-- ci(github): add backend test workflow
-- docs(readme): update setup instructions
+- `feat(api): add application registration endpoint`
+- `fix(frontend): fix login validation`
+- `build(k8s): add deployment manifests`
+- `ci: add backend test workflow`
+- `docs: add GCP setup guide`
+- `chore: extend .gitignore`
+
+Note: `infra` is a branch prefix, not a commit type. Infrastructure commits use `build`, `ci` or `feat` with a scope, e.g. `build(helm): add platform chart`.
 
 ## 3. Development Workflow
 
-1. Pull the latest main branch.
-2. Create a feature branch.
-3. Implement your changes.
-4. Test your implementation.
-5. Commit your changes.
-6. Push your branch.
-7. Open a Pull Request.
-8. Request a review from another member.
-9. Address review feedback.
-10. Merge after approval and successful checks.
+1. Pick or create a work package in OpenProject.
+2. Pull the latest `main`.
+3. Create a branch (see section 1).
+4. Implement and test your changes locally.
+5. Commit using Conventional Commits.
+6. Push your branch and open a pull request.
+7. Request a review from another member (CODEOWNERS suggests the right person).
+8. Address review feedback and resolve all conversations.
+9. Merge with **Squash and merge** after approval and green checks.
 
 ## 4. Pull Request Guidelines
 
-Every Pull Request should:
+Every pull request must:
 
-- Have a descriptive title.
-- Explain the implemented changes.
-- Reference the related OpenProject task.
-- Include relevant tests.
-- Update documentation when necessary.
+- Have a **Conventional Commit title**, e.g. `feat(api): validate webhook signatures`.
+  We squash-merge, so the PR title becomes the commit message on `main`.
+- Reference its OpenProject work package (e.g. `OP#123` in the title or description).
+- Explain the changes and how they were tested.
+- Include relevant tests and documentation updates.
+- Stay small and focused on one task.
 
-## 5. Code Quality
+Only squash merging is enabled. Merged branches are deleted automatically.
+
+## 5. AI Usage (course rule)
+
+The course allows AI, but its use must be visible and everyone must be able to
+explain all code in the final presentation. See [AI_USAGE.md](AI_USAGE.md).
+
+- Files mostly written by AI start with: `AI-generated (<tool>, <date>), reviewed and adapted by <name>`.
+- Larger AI blocks inside a file are wrapped in `AI-START` / `AI-END` comments.
+- Commits with AI code carry the trailer `AI-Assisted: yes`
+  (e.g. `git commit -m "feat: ..." -m "AI-Assisted: yes"`).
+- Add every labelled file or block to the log in `AI_USAGE.md`.
+- Nobody merges AI code they cannot explain line by line. Reviewers ask at least one "why" question on such PRs.
+
+## 6. Code Quality and Security
 
 - Keep code readable and maintainable.
-- Avoid committing secrets or credentials.
+- Never commit secrets or credentials. Use `.env` files (ignored by Git) and commit a `.env.example` with placeholder values.
 - Do not commit generated build artifacts.
 - Write tests for new functionality.
 - Keep changes focused on the assigned task.
 
-## 6. Communication
+## 7. Communication
 
-Discuss task assignments and progress in OpenProject.
-
-Use GitHub Pull Requests for technical discussions and code reviews.
+Plan and track work in OpenProject (backlog, sprint board, time tracking).
+Use GitHub pull requests for technical discussions and code reviews.
+Record important technical decisions as short ADRs in `docs/adr/`.
