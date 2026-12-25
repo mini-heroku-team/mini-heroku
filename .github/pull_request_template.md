@@ -3,9 +3,9 @@
 
 Briefly describe what this PR implements or fixes.
 
-## Related OpenProject Task
+## Related Issue
 
-Task ID / Link:
+Closes #
 
 ## Type of Change
 
