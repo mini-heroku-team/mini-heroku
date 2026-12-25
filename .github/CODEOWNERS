@@ -1,0 +1,20 @@
+# Default owner for everything not matched below
+*                                @theprajwalm
+
+# Member 2: Infrastructure, CI/CD, GKE, preview environments
+/infrastructure/                 @theprajwalm
+/.github/                        @theprajwalm
+/scripts/                        @theprajwalm
+
+# Member 1: Platform backend and deployment orchestration
+/platform/backend/             @vich1003
+
+# Member 3: Security, observability, performance
+/infrastructure/observability/ @Garry-333
+/infrastructure/security/      @Garry-333
+/loadtest/                     @Garry-333
+
+# Shared areas: everyone reviews
+/platform/frontend/            @theprajwalm @vich1003 @Garry-333 
+/demo-app/                     @theprajwalm @vich1003 @Garry-333 
+/docs/                         @theprajwalm @vich1003 @Garry-333 
