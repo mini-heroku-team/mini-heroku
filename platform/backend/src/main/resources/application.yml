@@ -1,0 +1,24 @@
+# AI-generated (Claude, 2026-12-27), review pending: Vineet
+spring:
+  application:
+    name: mini-heroku-api
+
+server:
+  port: ${PORT:8080}
+
+management:
+  endpoints:
+    web:
+      # Serves the health check at /api/health instead of /actuator/health,
+      # so the dashboard only ever calls paths under /api.
+      base-path: /api
+      discovery:
+        enabled: false
+      exposure:
+        include: health
+  endpoint:
+    health:
+      # Adds /api/health/liveness and /api/health/readiness for Kubernetes.
+      probes:
+        enabled: true
+      show-details: never
